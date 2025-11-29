@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Grateful Gatherings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="feedback.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- FullCalendar CSS -->
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Grateful Gatherings</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+                <a href="feedback.html" class="active">Feedback</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="feedback-header" style="padding-top: 1.5rem;">
+            <div class="container">
+                <div class="feedback-card">
+                    <div class="feedback-card-content">
+                        <h1 style="position: relative; display: inline-block !important; margin-bottom: 1.5rem !important; color: #3498db !important; font-size: 2.5rem !important; font-weight: 700 !important; text-align: center !important;">
+                            We Value Your Feedback
+                            <span style="display: block !important; width: 80px !important; height: 4px !important; background: linear-gradient(90deg, #FF6B9C, #6EC3F5) !important; margin: 1rem auto 0 !important; border-radius: 2px !important;"></span>
+                        </h1>
+                        <p style="color: #429795 !important; font-size: 1.1rem !important; margin-bottom: 1.5rem !important;">Your opinion helps us improve our services and create better experiences for everyone.</p>
+                    </div>
+                </div>
+            </div>
+            <style>
+                .feedback-card {
+                    background: #ffffff;
+                    border-radius: 12px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                    padding: 2rem 1.5rem;
+                    max-width: 800px;
+                    margin: 1rem auto 0 auto;
+                    text-align: center;
+                    position: relative;
+                    overflow: hidden;
+                    border: 1px solid rgba(0, 0, 0, 0.05);
+                }
+
+                .feedback-card-content {
+                    position: relative;
+                    z-index: 2;
+                }
+
+                .feedback-card h1 {
+                    color: #6EC3F5; /* Light blue color */
+                    font-size: 2rem;
+                    margin-bottom: 1rem;
+                    font-weight: 700; /* Bold weight */
+                }
+
+                .divider {
+                    width: 80px;
+                    height: 4px;
+                    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+                    margin: 0 auto 1.5rem;
+                    border-radius: 2px;
+                }
+
+                .feedback-card p {
+                    color: #555;
+                    font-size: 1rem;
+                    line-height: 1.5;
+                    max-width: 600px;
+                    margin: 0 auto;
+                }
+
+                @media (max-width: 768px) {
+                    .feedback-card {
+                        padding: 1.5rem 1rem;
+                        margin: 0.5rem 1rem 1rem 1rem;
+                    }
+                    
+                    .feedback-card h1 {
+                        font-size: 1.75rem;
+                    }
+                    
+                    .feedback-card p {
+                        font-size: 1rem;
+                    }
+                }
+            </style>
+        </section>
+
+        <section class="feedback-section">
+            <div class="container">
+                <div class="section-tabs">
+                    <button class="tab-btn active" data-tab="feedback-tab">Leave Feedback</button>
+                    <button class="tab-btn" data-tab="calendar-tab">Schedule an Event</button>
+                </div>
+                
+                <div class="feedback-container" id="feedback-tab">
+                    <div class="feedback-form-container">
+                        <h2>Share Your Thoughts</h2>
+                        <form id="feedbackForm" class="feedback-form">
+                            <div class="form-group">
+                                <label for="name">Your Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="event">Event Type (if applicable)</label>
+                                <select id="event" name="event">
+                                    <option value="">Select an event</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="birthday">Birthday</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="conference">Conference</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Feedback <span class="required">*</span></label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="permission" name="permission">
+                                    <span class="checkmark"></span>
+                                    I'd like to receive updates and offers from Grateful Gatherings
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block">Submit Feedback</button>
+                        </form>
+                    </div>
+                    
+                    <div class="testimonials">
+                        <h2>What Our Clients Say</h2>
+                        <div class="testimonial-slider">
+                            <div class="testimonial active">
+                                <div class="testimonial-content">
+                                    <p>"Grateful Gatherings made our wedding day absolutely perfect! Their attention to detail and professional service exceeded our expectations."</p>
+                                    <div class="testimonial-author">
+                                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah Johnson">
+                                        <div>
+                                            <h4>Sarah Johnson</h4>
+                                            <span>Wedding Client</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="testimonial">
+                                <div class="testimonial-content">
+                                    <p>"The team at Grateful Gatherings transformed our office party into an unforgettable event. Their creativity and organization were impressive!"</p>
+                                    <div class="testimonial-author">
+                                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                                        <div>
+                                            <h4>Michael Chen</h4>
+                                            <span>Corporate Client</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="testimonial">
+                                <div class="testimonial-content">
+                                    <p>"I've worked with many event planners, but Grateful Gatherings stands out for their professionalism and ability to handle last-minute changes seamlessly."</p>
+                                    <div class="testimonial-author">
+                                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Emily Rodriguez">
+                                        <div>
+                                            <h4>Emily Rodriguez</h4>
+                                            <span>Conference Organizer</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-controls">
+                            <button class="prev-testimonial"><i class="fas fa-chevron-left"></i></button>
+                            <div class="testimonial-dots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <button class="next-testimonial"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calendar Section -->
+                <div class="calendar-container hidden" id="calendar-tab">
+                    <div class="calendar-wrapper">
+                        <div id="calendar"></div>
+                        
+                        <div class="event-form-container">
+                            <h3>Schedule an Event</h3>
+                            <form id="eventForm">
+                                <div class="form-group">
+                                    <label for="eventTitle">Event Title <span class="required">*</span></label>
+                                    <input type="text" id="eventTitle" name="eventTitle" required>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="eventStart">Start Date & Time <span class="required">*</span></label>
+                                        <input type="text" id="eventStart" class="datetime-picker" placeholder="Select start time" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="eventEnd">End Date & Time <span class="required">*</span></label>
+                                        <input type="text" id="eventEnd" class="datetime-picker" placeholder="Select end time" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="eventDescription">Event Description</label>
+                                    <textarea id="eventDescription" rows="3" placeholder="Tell us about your event"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="eventType">Event Type</label>
+                                    <select id="eventType">
+                                        <option value="meeting">Meeting</option>
+                                        <option value="birthday">Birthday</option>
+                                        <option value="wedding">Wedding</option>
+                                        <option value="corporate">Corporate Event</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="eventLocation">Location</label>
+                                    <input type="text" id="eventLocation" placeholder="Event location">
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Event</button>
+                                    <button type="button" id="clearForm" class="btn btn-outline">Clear</button>
+                                    <button type="button" id="deleteEvent" class="btn btn-danger hidden">Delete Event</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="event-details hidden" id="eventDetails">
+                        <h3>Event Details</h3>
+                        <div id="eventDetailsContent"></div>
+                        <button class="btn btn-outline" id="closeDetails">Close</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-section" style="padding: 3rem 0;">
+    <div class="container">
+        <div style="background: #ffffff; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); padding: 0; max-width: 800px; margin: 0 auto; text-align: center; border: 1px solid rgba(0,0,0,0.05); position: relative; overflow: hidden;">
+            <div style="width: 100%; height: 6px; background: linear-gradient(90deg, #FFB6C1, #87CEEB);"></div>
+            <div style="padding: 2rem 2.5rem 2.5rem;">
+                <h2 style="color: #2c3e50; font-size: 1.75rem; margin-bottom: 1rem; margin-top: 0.5rem;">Have Questions?</h2>
+                <div style="width: 60px; height: 3px; background: linear-gradient(90deg, #FF6B9C, #6EC3F5); margin: 0 auto 1.5rem; border-radius: 2px;"></div>
+                <p style="color: #555; font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Our team is here to help with any inquiries you might have.</p>
+            <a href="contact.html" class="btn btn-primary" style="display: inline-block; padding: 0.8rem 2rem; background: #3498db; color: white; text-decoration: none; border-radius: 30px; font-weight: 500; transition: all 0.3s ease; border: none; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);">Contact Us</a>
+        </div>
+    </div>
+</section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grateful Gatherings. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- FullCalendar JS -->
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    
+    <script src="common.js"></script>
+    <script src="feedback.js"></script>
+</body>
+</html>

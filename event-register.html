@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - Grateful Gatherings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="registration.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="registration-page">
+    <header>
+        <nav>
+            <div class="logo">Grateful Gatherings</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="registration-main">
+        <div class="registration-container">
+            <div class="registration-header">
+                <h1>Event Registration</h1>
+                <p>Please fill in your details to complete your booking</p>
+                <div class="selected-package" id="selectedPackage">
+                    <!-- Package details will be inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <form id="eventRegistrationForm" class="registration-form">
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDate">Event Date <span class="required">*</span></label>
+                            <input type="date" id="eventDate" name="eventDate" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Event Details</h3>
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" name="eventType">
+                            <option value="wedding">Wedding</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="other">Other (Please specify)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="eventNameContainer">
+                        <label for="eventName">Event Name <span class="required">*</span></label>
+                        <input type="text" id="eventName" name="eventName">
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Expected Number of Guests</label>
+                        <input type="number" id="guests" name="guests" min="1" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Preferred Location (City/Area)</label>
+                        <input type="text" id="location" name="location">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="specialRequests">Special Requests or Requirements</label>
+                        <textarea id="specialRequests" name="specialRequests" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-credit-card"></i> Payment Information</h3>
+                    <div class="payment-options">
+                        <div class="payment-option">
+                            <input type="radio" id="fullPayment" name="paymentType" value="full" checked>
+                            <label for="fullPayment">Full Payment</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="installment" name="paymentType" value="installment">
+                            <label for="installment">Installment Plan (30% now, 70% later)</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="backButton">
+                        <i class="fas fa-arrow-left"></i> Back to Packages
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Complete Registration <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grateful Gatherings. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const eventTypeSelect = document.getElementById('eventType');
+            const eventNameContainer = document.getElementById('eventNameContainer');
+            const eventNameInput = document.getElementById('eventName');
+            
+            // Show/hide event name field based on selection with smooth transition
+            function toggleEventNameField() {
+                if (eventTypeSelect.value === 'other') {
+                    eventNameContainer.classList.add('visible');
+                    eventNameInput.required = true;
+                    // Focus the input field when shown
+                    setTimeout(() => eventNameInput.focus(), 350);
+                } else {
+                    eventNameContainer.classList.remove('visible');
+                    eventNameInput.required = false;
+                }
+            }
+            
+            // Initial check
+            toggleEventNameField();
+            
+            // Add event listener for changes
+            eventTypeSelect.addEventListener('change', toggleEventNameField);
+            
+            // Form submission
+            const form = document.getElementById('eventRegistrationForm');
+            form.addEventListener('submit', function(e) {
+                // Form validation can be added here if needed
+                console.log('Form submitted');
+            });
+        });
+    </script>
+    <script src="registration.js"></script>
+</body>
+</html>

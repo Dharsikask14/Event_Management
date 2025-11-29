@@ -1,0 +1,932 @@
+/* Feedback Page Styles */
+
+/* Calendar Styles */
+#calendar {
+    width: 100%;
+    min-height: 600px;
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+/* Ensure calendar container is visible when active */
+.calendar-container:not(.hidden) {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Calendar header */
+.fc-header-toolbar {
+    margin-bottom: 1.5em !important;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Calendar buttons */
+.fc-button {
+    background: var(--primary-color) !important;
+    border: none !important;
+    color: white !important;
+    text-transform: capitalize !important;
+    padding: 0.5em 1em !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.fc-button:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-1px);
+}
+
+.fc-button-active {
+    background: var(--accent-color) !important;
+}
+
+/* Calendar event colors */
+.fc-event {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    padding: 2px 5px;
+    font-size: 0.9em;
+}
+
+/* Calendar day cells */
+.fc-daygrid-day {
+    padding: 4px !important;
+}
+
+.fc-daygrid-day-number {
+    font-size: 1.1em;
+    color: var(--text-color);
+}
+
+.fc-day-today {
+    background-color: rgba(var(--primary-color-rgb), 0.1) !important;
+}
+
+/* Calendar title */
+.fc-toolbar-title {
+    font-size: 1.5em !important;
+    color: var(--heading-color);
+    font-weight: 600;
+}
+
+/* Calendar navigation buttons */
+.fc-prev-button,
+.fc-next-button,
+.fc-today-button {
+    background: var(--primary-color) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 0.4em 0.8em !important;
+}
+
+.fc-prev-button:hover,
+.fc-next-button:hover,
+.fc-today-button:hover {
+    background: var(--accent-color) !important;
+}
+
+/* Calendar view buttons */
+.fc-dayGridMonth-button,
+.fc-timeGridWeek-button,
+.fc-timeGridDay-button {
+    background: white !important;
+    color: var(--text-color) !important;
+    border: 1px solid #ddd !important;
+    margin: 0 2px !important;
+}
+
+.fc-dayGridMonth-button.fc-button-active,
+.fc-timeGridWeek-button.fc-button-active,
+.fc-timeGridDay-button.fc-button-active {
+    background: var(--accent-color) !important;
+    color: white !important;
+    border-color: var(--accent-color) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #calendar {
+        min-height: 500px;
+    }
+    
+    .fc-toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .fc-toolbar-chunk {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+    
+    .fc-header-toolbar {
+        margin-bottom: 1em !important;
+    }
+}
+
+/* Ensure calendar is visible when tab is active */
+.calendar-container {
+    display: none;
+}
+
+.calendar-container:not(.hidden) {
+    display: block;
+}
+
+/* Calendar form container */
+.calendar-wrapper {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.event-form-container {
+    flex: 0 0 300px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+}
+
+@media (max-width: 992px) {
+    .calendar-wrapper {
+        flex-direction: column;
+    }
+    
+    .event-form-container {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+:root {
+    --event-meeting: #4e73df;
+    --event-birthday: #1cc88a;
+    --event-wedding: #e74a3b;
+    --event-corporate: #f6c23e;
+    --event-other: #858796;
+}
+
+/* Section Tabs */
+.section-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    margin: 0 0.5rem;
+}
+
+.tab-btn:after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+}
+
+.tab-btn.active:after {
+    transform: scaleX(1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Calendar Section */
+.calendar-container {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+.calendar-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+}
+
+#calendar {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.fc {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.fc-toolbar-title {
+    font-size: 1.5rem !important;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.fc-button {
+    background-color: var(--primary-color) !important;
+    border: none !important;
+    padding: 0.4rem 1rem !important;
+    border-radius: 4px !important;
+    text-transform: capitalize !important;
+    font-weight: 500 !important;
+}
+
+.fc-button:disabled {
+    opacity: 0.6 !important;
+}
+
+.fc-button:not(:disabled):hover {
+    background-color: var(--primary-dark) !important;
+}
+
+.fc-button-primary:not(:disabled).fc-button-active {
+    background-color: var(--primary-dark) !important;
+}
+
+.fc-daygrid-day-number {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.fc-day-today {
+    background-color: rgba(108, 99, 255, 0.1) !important;
+}
+
+/* Event Form */
+.event-form-container {
+    background: #f8f9fc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.event-form-container h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea,
+.form-group select,
+.datetime-picker {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus,
+.datetime-picker:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+}
+
+.required {
+    color: #e74a3b;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end;
+}
+
+.btn-danger {
+    background-color: #e74a3b !important;
+    color: white !important;
+    border: none !important;
+}
+
+.btn-danger:hover {
+    background-color: #c23a2e !important;
+}
+
+/* Event Details */
+.event-details {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f8f9fc;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.event-details h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.event-detail-item {
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.event-detail-item i {
+    color: var(--primary-color);
+    width: 24px;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.event-detail-content h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.event-detail-content p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* Event Type Badges */
+.event-type-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.event-type-meeting { background-color: rgba(78, 115, 223, 0.1); color: var(--event-meeting); }
+.event-type-birthday { background-color: rgba(28, 200, 138, 0.1); color: var(--event-birthday); }
+.event-type-wedding { background-color: rgba(231, 74, 59, 0.1); color: var(--event-wedding); }
+.event-type-corporate { background-color: rgba(246, 194, 62, 0.1); color: #b68f1a; }
+.event-type-other { background-color: rgba(133, 135, 150, 0.1); color: var(--event-other); }
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .calendar-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .event-form-container {
+        max-width: 600px;
+        margin: 2rem auto 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-tabs {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .tab-btn {
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem;
+        margin: 0;
+        border-radius: 4px;
+    }
+    
+    .tab-btn:after {
+        display: none;
+    }
+    
+    .tab-btn.active {
+        background-color: rgba(108, 99, 255, 0.1);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Feedback Container Specific */
+.feedback-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Hide calendar container by default */
+#calendar-tab {
+    display: none;
+}
+
+#calendar-tab.active-tab {
+    display: block;
+}
+.feedback-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    text-align: center;
+    padding: 6rem 1rem 4rem;
+    margin-top: 80px;
+}
+
+.feedback-header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.feedback-header p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+.feedback-section {
+    padding: 5rem 0;
+    background-color: var(--light-gray);
+}
+
+.feedback-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feedback-form-container {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.feedback-form-container h2 {
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.feedback-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.feedback-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.feedback-form .required {
+    color: #ff4757;
+    margin-left: 3px;
+}
+
+.feedback-form input[type="text"],
+.feedback-form input[type="email"],
+.feedback-form select,
+.feedback-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+    outline: none;
+}
+
+/* Rating Stars */
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin: 10px 0;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    color: #ddd;
+    font-size: 2rem;
+    padding: 0 5px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label {
+    color: #ffd700;
+}
+
+/* Checkbox Styling */
+.checkbox-container {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    border-color: var(--primary-color);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 8px;
+    top: 4px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Testimonials Section */
+.testimonials {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.testimonials h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.testimonial-slider {
+    position: relative;
+    min-height: 300px;
+}
+
+.testimonial {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.testimonial.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.testimonial-content {
+    background: #f9f9ff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.testimonial-content:after {
+    content: '"\201D';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 4rem;
+    color: rgba(108, 99, 255, 0.1);
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+.testimonial-content p {
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+}
+
+.testimonial-author img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.testimonial-author h4 {
+    margin: 0 0 5px;
+    color: var(--text-color);
+}
+
+.testimonial-author span {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.testimonial-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 1.5rem;
+}
+
+.testimonial-controls button {
+    background: none;
+    border: 1px solid #ddd;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.testimonial-controls button:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.testimonial-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.testimonial-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testimonial-dots .dot.active {
+    background: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* Social Proof Section */
+.social-proof {
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.social-proof h3 {
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    font-size: 1.3rem;
+}
+
+.company-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.company-logos img {
+    height: 40px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    filter: grayscale(100%);
+}
+
+.company-logos img:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+.cta-section h2 {
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.cta-section p {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.cta-section .btn-outline {
+    background: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.cta-section .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .feedback-container {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .testimonials {
+        margin-top: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .feedback-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .feedback-header p {
+        font-size: 1.1rem;
+    }
+    
+    .rating label {
+        font-size: 1.8rem;
+    }
+    
+    .testimonial-content {
+        padding: 1.5rem 1rem;
+    }
+    
+    .company-logos {
+        gap: 1.5rem;
+    }
+    
+    .company-logos img {
+        height: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .feedback-header {
+        padding: 5rem 1rem 3rem;
+    }
+    
+    .feedback-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .feedback-form-container {
+        padding: 1.5rem;
+    }
+    
+    .testimonial-author {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .testimonial-author img {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .company-logos {
+        gap: 1rem;
+    }
+    
+    .company-logos img {
+        height: 25px;
+    }
+}

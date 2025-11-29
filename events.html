@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Grateful Gatherings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="events.css?v=1.3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Grateful Gatherings</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html" class="active">Events</a>
+                <a href="contact.html">Contact</a>
+                <a href="feedback.html">Feedback</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Upcoming Events</h1>
+                <p>Join us for our upcoming events and celebrations</p>
+            </div>
+        </section>
+
+        <section class="events-section">
+            <div class="container">
+                <!-- Search and Filter Section -->
+                <div class="events-controls">
+                    <div class="search-container">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="eventSearch" placeholder="Search events...">
+                        </div>
+                        <button id="searchButton" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    <div class="category-filter">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Music">Music</option>
+                            <option value="Charity">Charity</option>
+                            <option value="Food & Drink">Food & Drink</option>
+                            <option value="Business">Business</option>
+                            <option value="Health & Wellness">Health & Wellness</option>
+                            <option value="Art & Culture">Art & Culture</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="events-grid">
+                    <!-- Event 1 -->
+                    <div class="event-card" data-event="summer-festival">
+                        <div class="event-image">
+                            <img src="event1.jpg" alt="Summer Music Festival" onerror="this.src='https://via.placeholder.com/800x500?text=Event+Image+1';">
+                            <div class="event-date">
+                                <span class="day">15</span>
+                                <span class="month">NOV</span>
+                            </div>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-meta">
+                                <span><i class="far fa-clock"></i> 6:00 PM - 11:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Central Park, New York</span>
+                            </div>
+                            <h3>Summer Music Festival 2023</h3>
+                            <p>Join us for an unforgettable night of music, food, and fun under the stars with top artists from around the world.</p>
+                            <button class="btn btn-outline learn-more-btn" data-event="summer-festival">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="event-card" data-event="charity-gala">
+                        <div class="event-image">
+                            <img src="event2.jpg" alt="Charity Gala">
+                            <div class="event-date">
+                                <span class="day">22</span>
+                                <span class="month">NOV</span>
+                            </div>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-meta">
+                                <span><i class="far fa-clock"></i> 7:00 PM - 11:30 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Grand Ballroom, Downtown</span>
+                            </div>
+                            <h3>Annual Charity Gala</h3>
+                            <p>An elegant evening of fine dining and entertainment to raise funds for children's education in underprivileged communities.</p>
+                            <button class="btn btn-outline learn-more-btn" data-event="charity-gala">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div class="event-card" data-event="food-wine">
+                        <div class="event-image">
+                            <img src="event3.jpg" alt="Food & Wine Tasting">
+                            <div class="event-date">
+                                <span class="day">05</span>
+                                <span class="month">DEC</span>
+                            </div>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-meta">
+                                <span><i class="far fa-clock"></i> 5:00 PM - 9:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Riverside Pavilion</span>
+                            </div>
+                            <h3>Food & Wine Tasting</h3>
+                            <p>Experience a culinary journey with local and international cuisines paired with exquisite wines from renowned vineyards.</p>
+                            <button class="btn btn-outline learn-more-btn" data-event="food-wine">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Event 4 -->
+                    <div class="event-card" data-event="tech-conference">
+                        <div class="event-image">
+                            <img src="tech-conference.jpg" alt="Tech Innovators Summit">
+                            <div class="event-date">
+                                <span class="day">12</span>
+                                <span class="month">DEC</span>
+                            </div>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-meta">
+                                <span><i class="far fa-clock"></i> 9:00 AM - 6:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Convention Center</span>
+                            </div>
+                            <h3>Tech Innovators Summit</h3>
+                            <p>Join industry leaders as they discuss the latest trends in technology, artificial intelligence, and digital transformation.</p>
+                            <button class="btn btn-outline learn-more-btn" data-event="tech-conference">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Event 5 -->
+                    <div class="event-card" data-event="yoga-retreat">
+                        <div class="event-image">
+                            <img src="yoga-retreat.jpg" alt="Weekend Yoga Retreat">
+                            <div class="event-date">
+                                <span class="day">20-22</span>
+                                <span class="month">JAN</span>
+                            </div>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-meta">
+                                <span><i class="far fa-clock"></i> All Day</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Mountain View Resort</span>
+                            </div>
+                            <h3>Weekend Yoga Retreat</h3>
+                            <p>Escape the hustle and bustle for a rejuvenating weekend of yoga, meditation, and wellness activities in a serene mountain setting.</p>
+                            <button class="btn btn-outline learn-more-btn" data-event="yoga-retreat">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Event 6 -->
+                    <div class="event-card" data-event="art-exhibition">
+                        <div class="event-image">
+                            <img src="art-exhibition.jpg" alt="Modern Art Exhibition">
+                            <div class="event-date">
+                                <span class="day">10-25</span>
+                                <span class="month">FEB</span>
+                            </div>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-meta">
+                                <span><i class="far fa-clock"></i> 10:00 AM - 8:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> City Art Gallery</span>
+                            </div>
+                            <h3>Modern Art Exhibition</h3>
+                            <p>Experience a stunning collection of contemporary artworks from emerging and established artists in various styles and mediums.</p>
+                            <button class="btn btn-outline learn-more-btn" data-event="art-exhibition">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Host Event CTA Section -->
+        <section class="host-event-section" >
+            <div class="container">
+                <div class="events-cta" style="background: #ffffff; max-width: 800px; margin: 0 auto; padding: 2.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                    <h2 style="color: #333; margin-bottom: 1rem;">Want to host your own event?</h2>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Let us help you create a memorable experience for your guests.</p>
+                    <a href="contact.html" class="btn btn-primary" style="text-transform: uppercase; display: inline-block;">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grateful Gatherings. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="common.js"></script>
+    <script src="events.js"></script>
+</body>
+</html>

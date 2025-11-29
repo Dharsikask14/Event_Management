@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Package - Grateful Gatherings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="packages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Grateful Gatherings</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+                <a href="feedback.html" >Feedback</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="packages-main">
+        <section class="packages-header">
+            <div class="container">
+                <h1>Choose Your Perfect Package</h1>
+                <p>Select the package that best suits your needs</p>
+            </div>
+        </section>
+
+        <section class="packages-grid">
+            <div class="container">
+                <div class="package-card" id="basic-package">
+                    <div class="package-header">
+                        <h3>Basic Package</h3>
+                        <div class="package-price">
+                            <span class="amount">₹49,999</span>
+                            <span class="duration">per event</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Venue Selection (3 options)</li>
+                            <li><i class="fas fa-check"></i> Basic Decoration</li>
+                            <li><i class="fas fa-check"></i> Catering Coordination</li>
+                            <li><i class="fas fa-check"></i> Event Timeline</li>
+                            <li><i class="fas fa-check"></i> Basic Photography (4 hours)</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="event-register.html?package=basic" class="btn btn-outline">Select Package</a>
+                    </div>
+                </div>
+
+                <div class="package-card featured" id="premium-package">
+                    <div class="package-badge">Most Popular</div>
+                    <div class="package-header">
+                        <h3>Premium Package</h3>
+                        <div class="package-price">
+                            <span class="amount">₹99,999</span>
+                            <span class="duration">per event</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Everything in Basic +</li>
+                            <li><i class="fas fa-check"></i> Premium Venue Selection</li>
+                            <li><i class="fas fa-check"></i> Themed Decoration</li>
+                            <li><i class="fas fa-check"></i> Catering & Bar Service</li>
+                            <li><i class="fas fa-check"></i> Professional Photography (8 hours)</li>
+                            <li><i class="fas fa-check"></i> Entertainment Coordination</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="event-register.html?package=premium" class="btn btn-primary">Select Package</a>
+                    </div>
+                </div>
+
+                <div class="package-card" id="platinum-package">
+                    <div class="package-header">
+                        <h3>Platinum Package</h3>
+                        <div class="package-price">
+                            <span class="amount">₹1,99,999</span>
+                            <span class="duration">per event</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Everything in Premium +</li>
+                            <li><i class="fas fa-check"></i> Luxury Venue Access</li>
+                            <li><i class="fas fa-check"></i> Custom Themed Design</li>
+                            <li><i class="fas fa-check"></i> Premium Catering & Open Bar</li>
+                            <li><i class="fas fa-check"></i> Professional Photo & Video</li>
+                            <li><i class="fas fa-check"></i> Live Entertainment</li>
+                            <li><i class="fas fa-check"></i> Dedicated Event Manager</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="event-register.html?package=platinum" class="btn btn-outline">Select Package</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="package-custom">
+            <div class="container">
+                <div class="custom-package-card">
+                    <div class="custom-content">
+                        <h3>Custom Package</h3>
+                        <p>Can't find what you're looking for? Let's create a custom package tailored to your specific needs and budget.</p>
+                        <a href="contact.html" class="btn btn-outline">Request Custom Quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grateful Gatherings. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

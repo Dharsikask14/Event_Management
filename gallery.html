@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Gallery - Grateful Gatherings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.0/css/lightgallery.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Grateful Gatherings</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html">Contact</a>
+                <a href="feedback.html">Feedback</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="gallery-header" style="margin-bottom: 3rem;">
+            <div class="container">
+                <h1>Our Gallery</h1>
+                <p>A glimpse of our memorable events</p>
+            </div>
+        </section>
+        
+        <section class="gallery-section" style="margin-top: 1.5rem;">
+            <div class="container">
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">All Events</button>
+                    <button class="filter-btn" data-filter="wedding">Weddings</button>
+                    <button class="filter-btn" data-filter="corporate">Corporate</button>
+                    <button class="filter-btn" data-filter="birthday">Birthdays</button>
+                    <button class="filter-btn" data-filter="social">Social Events</button>
+                </div>
+
+                <div class="gallery-grid" id="lightgallery">
+                    <!-- Wedding Gallery Items -->
+                    <a href="wedding1.jpg" class="gallery-item" data-src="wedding1.jpg" data-sub-html="<h4>Wedding Celebration</h4><p>Beautiful outdoor wedding ceremony</p>" data-category="wedding">
+                        <img src="wedding1-thumb.jpg" alt="Wedding Celebration">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Wedding Celebration</h3>
+                                <p>Outdoor Ceremony</p>
+                                <span class="gallery-category">Wedding</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="wedding2.jpg" class="gallery-item" data-src="wedding2.jpg" data-sub-html="<h4>Reception Decor</h4><p>Elegant reception setup with floral arrangements</p>" data-category="wedding">
+                        <img src="wedding2-thumb.jpg" alt="Wedding Reception">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Reception Decor</h3>
+                                <p>Elegant Setup</p>
+                                <span class="gallery-category">Wedding</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Corporate Gallery Items -->
+                    <a href="corporate1.jpg" class="gallery-item" data-src="corporate1.jpg" data-sub-html="<h4>Corporate Conference</h4><p>Annual corporate conference with stage setup</p>" data-category="corporate">
+                        <img src="corporate1-thumb.jpg" alt="Corporate Conference">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Corporate Conference</h3>
+                                <p>Annual Meeting</p>
+                                <span class="gallery-category">Corporate</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="corporate2.jpg" class="gallery-item" data-src="corporate2.jpg" data-sub-html="<h4>Product Launch</h4><p>Successful product launch event</p>" data-category="corporate">
+                        <img src="corporate2-thumb.png" alt="Product Launch">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Product Launch</h3>
+                                <p>Exclusive Event</p>
+                                <span class="gallery-category">Corporate</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Birthday Gallery Items -->
+                    <a href="birthday1.jpg" class="gallery-item" data-src="birthday1.jpg" data-sub-html="<h4>Kids Birthday Party</h4><p>Fun-filled birthday celebration</p>" data-category="birthday">
+                        <img src="birthday1-thumb.jpg" alt="Kids Birthday Party">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Kids Birthday</h3>
+                                <p>Fun Celebration</p>
+                                <span class="gallery-category">Birthday</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="birthday2.jpg" class="gallery-item" data-src="birthday2.jpg" data-sub-html="<h4>Milestone Birthday</h4><p>Elegant 50th birthday celebration</p>" data-category="birthday">
+                        <img src="birthday2-thumb.jpg" alt="Milestone Birthday">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Milestone Birthday</h3>
+                                <p>50th Celebration</p>
+                                <span class="gallery-category">Birthday</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Social Events -->
+                    <a href="social1.jpg" class="gallery-item" data-src="social1.jpg" data-sub-html="<h4>Charity Gala</h4><p>Annual charity fundraising event</p>" data-category="social">
+                        <img src="social1-thumb.jpg" alt="Charity Gala">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Charity Gala</h3>
+                                <p>Fundraising Event</p>
+                                <span class="gallery-category">Social</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="social2.jpg" class="gallery-item" data-src="social2.jpg" data-sub-html="<h4>Graduation Party</h4><p>Celebrating academic achievements</p>" data-category="social">
+                        <img src="social2-thumb.jpg" alt="Graduation Party">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Graduation Party</h3>
+                                <p>Academic Celebration</p>
+                                <span class="gallery-category">Social</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Add more gallery items as needed -->
+                    <a href="wedding3.jpg" class="gallery-item" data-src="wedding3.jpg" data-sub-html="<h4>Wedding Reception</h4><p>Evening reception with beautiful lighting</p>" data-category="wedding">
+                        <img src="wedding3-thumb.jpg" alt="Wedding Reception">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Evening Reception</h3>
+                                <p>Romantic Setup</p>
+                                <span class="gallery-category">Wedding</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="corporate3.jpg" class="gallery-item" data-src="corporate3.jpg" data-sub-html="<h4>Corporate Dinner</h4><p>Elegant corporate dinner setup</p>" data-category="corporate">
+                        <img src="corporate3-thumb.jpg" alt="Corporate Dinner">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Corporate Dinner</h3>
+                                <p>Networking Event</p>
+                                <span class="gallery-category">Corporate</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="birthday3.jpg" class="gallery-item" data-src="birthday3.jpg" data-sub-html="<h4>Surprise Party</h4><p>Memorable surprise birthday celebration</p>" data-category="birthday">
+                        <img src="birthday3-thumb.jpg" alt="Surprise Party">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Surprise Party</h3>
+                                <p>Unforgettable Moment</p>
+                                <span class="gallery-category">Birthday</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="social3.jpg" class="gallery-item" data-src="social3.jpg" data-sub-html="<h4>Anniversary Celebration</h4><p>25th wedding anniversary party</p>" data-category="social">
+                        <img src="social3-thumb.jpg" alt="Anniversary Celebration">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Anniversary</h3>
+                                <p>25 Years Together</p>
+                                <span class="gallery-category">Social</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="cta-section" style="padding: 4rem 1rem;">
+            <div class="container">
+                <div style="background: #ffffff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 0; text-align: center; max-width: 800px; margin: 0 auto; position: relative; overflow: hidden;">
+                    <!-- Top gradient bar -->
+                    <div style="height: 5px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color));"></div>
+                    
+                    <!-- Card content -->
+                    <div style="padding: 3rem 2rem;">
+                        <h2 style="font-size: 2.25rem; color: var(--primary-color); margin-bottom: 1.5rem;">Ready to Create Your Own Memories?</h2>
+                        <div style="width: 80px; height: 3px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); margin: 0 auto 1.5rem; border-radius: 2px;"></div>
+                        <p style="font-size: 1.1rem; color: #555; margin-bottom: 2rem; line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto;">Let's plan your perfect event together. Contact us today to get started!</p>
+                        <a href="contact.html" class="btn btn-primary" style="padding: 0.8rem 2.5rem; font-size: 1.1rem; border-radius: 30px; text-transform: uppercase; font-weight: 500; letter-spacing: 0.5px; display: inline-block; text-decoration: none; transition: all 0.3s ease; background: #3498db; border: none; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grateful Gatherings. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Light Gallery JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.0/lightgallery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.0/plugins/thumbnail/lg-thumbnail.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.0/plugins/zoom/lg-zoom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.0/plugins/fullscreen/lg-fullscreen.min.js"></script>
+    
+    <script src="common.js"></script>
+    <script src="gallery.js"></script>
+</body>
+</html>
